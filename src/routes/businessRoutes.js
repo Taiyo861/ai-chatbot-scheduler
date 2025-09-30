@@ -1,10 +1,10 @@
 import express from "express";
+import { createBusiness, getBusinesses } from "../controllers/businessController.js";
+import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// Example test route
-router.get("/", (req, res) => {
-  res.json({ message: "Business routes working ✅" });
-});
+router.post("/", protect, createBusiness);
+router.get("/", getBusinesses);
 
 export default router;

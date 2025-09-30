@@ -1,10 +1,12 @@
 import express from "express";
+import { createAppointment, getAppointments, cancelAppointment } from "../controllers/appointmentController.js";
+import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// Example test route
-router.get("/", (req, res) => {
-  res.json({ message: "Appointment routes working ✅" });
-});
+router.post("/", protect, createAppointment);
+router.get("/", protect, getAppointments);
+router.put("/:id/cancel", protect, cancelAppointment);
 
 export default router;
+
